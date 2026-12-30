@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PureDerma AI (PDA) — Chăm sóc da chuẩn y khoa</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#1B4332',
+            forestHover: '#143326',
+            sage: '#D8F3DC',
+            sageLight: '#F0F9F2',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/logo.png" alt="PDA Logo" class="w-9 h-9 rounded-lg object-contain bg-sage/50 p-1" onerror="this.style.display='none'" />
+        <div class="leading-tight">
+          <div class="font-bold text-forest text-base tracking-tight">PureDerma AI</div>
+          <div class="text-[10px] font-medium text-slate-500 uppercase tracking-wider">PDA · Chăm sóc da y khoa</div>
+        </div>
+      </a>
+
+      <!-- Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="index.html" class="text-forest font-semibold border-b-2 border-forest pb-0.5">Trang chủ</a>
+        <a href="ai-assistant.html" class="text-slate-600 hover:text-forest transition">Quét da AI</a>
+        <a href="doctors.html" class="text-slate-600 hover:text-forest transition">Bác sĩ</a>
+        <a href="knowledge.html" class="text-slate-600 hover:text-forest transition">Cẩm nang</a>
+      </nav>
+
+      <!-- Search & Auth -->
+      <div class="flex items-center gap-3">
+        <div class="hidden lg:flex items-center bg-slate-50 border border-slate-200 rounded-full px-3.5 py-1.5 w-56">
+          <input type="text" placeholder="Tìm vấn đề da, bác sĩ..." class="bg-transparent text-xs outline-none w-full placeholder:text-slate-400" />
+          <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </div>
+        <a href="auth.html" class="bg-forest hover:bg-forestHover text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition whitespace-nowrap">
+          Đăng nhập / Đăng ký
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-sageLight to-white py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6">
+        <span class="inline-flex items-center gap-2 bg-sage text-forest text-xs font-semibold px-3.5 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-forest"></span>
+          Chuẩn y khoa · Kết hợp AI & Bác sĩ Da liễu
+        </span>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-slate-900 leading-tight">
+          Hiểu làn da bạn cùng <span class="text-forest">Trợ lý AI & Bác sĩ</span>
+        </h1>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
+          Nền tảng tư vấn chăm sóc da trực tuyến dành cho phụ nữ Việt Nam. Quét da nhanh bằng AI, khảo sát thói quen sinh hoạt và nhận phác đồ cá nhân hóa từ bác sĩ chuyên khoa.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="ai-assistant.html" class="bg-forest hover:bg-forestHover text-white font-semibold px-6 py-3 rounded-full text-sm transition shadow-sm">
+            Bắt đầu quét da AI →
+          </a>
+          <a href="doctors.html" class="bg-white hover:bg-sage/40 text-forest border border-forest/20 font-semibold px-6 py-3 rounded-full text-sm transition">
+            Gặp bác sĩ da liễu
+          </a>
+        </div>
+        <div class="flex flex-wrap gap-6 pt-4 text-xs text-slate-500 font-medium">
+          <span class="flex items-center gap-1.5">✓ Bảo mật ảnh khuôn mặt</span>
+          <span class="flex items-center gap-1.5">✓ Bác sĩ CKI, CKII kiểm duyệt</span>
+          <span class="flex items-center gap-1.5">✓ Theo dõi lộ trình phục hồi</span>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="relative">
+        <div class="rounded-3xl overflow-hidden shadow-xl border border-sage bg-white p-2">
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=80" alt="Chăm sóc da PureDerma AI" class="w-full h-[380px] sm:h-[440px] object-cover rounded-2xl" />
+        </div>
+        <!-- Floating Card -->
+        <div class="absolute -bottom-5 -left-4 sm:left-6 bg-white/95 backdrop-blur border border-sage rounded-2xl p-4 shadow-lg flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-sage text-forest font-bold text-sm flex items-center justify-center">64%</div>
+          <div>
+            <div class="text-xs font-bold text-slate-900">Độ ẩm làn da (AI)</div>
+            <div class="text-[11px] text-slate-500">Hồ sơ sẵn sàng gửi bác sĩ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 STEPS FLOW -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="font-serif text-3xl font-bold text-slate-900">Lộ trình chăm sóc da 3 bước</h2>
+        <p class="text-slate-500 text-sm mt-2">Đơn giản, khoa học và được cá nhân hóa theo từng độ tuổi.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <a href="ai-assistant.html" class="group p-6 rounded-2xl border border-slate-100 bg-sageLight/60 hover:bg-sage/40 transition">
+          <div class="w-10 h-10 rounded-full bg-forest text-white font-bold flex items-center justify-center mb-4">1</div>
+          <h3 class="font-bold text-slate-900 text-lg mb-2 group-hover:text-forest">Quét da AI & Khảo sát</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Chụp ảnh khuôn mặt để AI phân tích sơ bộ độ ẩm, dầu nhờn, mụn và kết hợp khảo sát skincare hằng ngày.</p>
+        </a>
+        <a href="doctors.html" class="group p-6 rounded-2xl border border-slate-100 bg-sageLight/60 hover:bg-sage/40 transition">
+          <div class="w-10 h-10 rounded-full bg-forest text-white font-bold flex items-center justify-center mb-4">2</div>
+          <h3 class="font-bold text-slate-900 text-lg mb-2 group-hover:text-forest">Chọn bác sĩ phù hợp</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Tìm bác sĩ da liễu theo chuyên môn trị mụn, phục hồi da hoặc chống lão hóa kèm lịch trống minh bạch.</p>
+        </a>
+        <a href="consultation.html" class="group p-6 rounded-2xl border border-slate-100 bg-sageLight/60 hover:bg-sage/40 transition">
+          <div class="w-10 h-10 rounded-full bg-forest text-white font-bold flex items-center justify-center mb-4">3</div>
+          <h3 class="font-bold text-slate-900 text-lg mb-2 group-hover:text-forest">Tư vấn 1:1 & Nhận phác đồ</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Trao đổi trực tiếp qua video/chat và lưu routine sáng – tối do bác sĩ kê vào hồ sơ da của bạn.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto bg-sage rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Sẵn sàng kiểm tra tình trạng làn da của bạn?</h2>
+        <p class="text-slate-700 text-sm mt-2">Chỉ mất 2 phút để hoàn thành bài quét AI và nhận gợi ý từ chuyên gia.</p>
+      </div>
+      <a href="ai-assistant.html" class="bg-forest hover:bg-forestHover text-white font-semibold px-6 py-3 rounded-full text-sm transition whitespace-nowrap">
+        Quét da AI ngay →
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-100 mt-12 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 pb-8">
+        <div>
+          <div class="font-bold text-forest text-base">PureDerma AI (PDA)</div>
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed max-w-xs">
+            Nền tảng tư vấn chăm sóc da trực tuyến kết hợp Trợ lý AI và Bác sĩ Da liễu chuyên khoa dành cho phụ nữ Việt Nam.
+          </p>
+        </div>
+        <div>
+          <div class="font-semibold text-slate-900 text-sm mb-3">Khám phá</div>
+          <ul class="space-y-2 text-xs text-slate-500">
+            <li><a href="index.html" class="hover:text-forest">Trang chủ</a></li>
+            <li><a href="ai-assistant.html" class="hover:text-forest">Quét da AI</a></li>
+            <li><a href="doctors.html" class="hover:text-forest">Đội ngũ bác sĩ</a></li>
+            <li><a href="knowledge.html" class="hover:text-forest">Cẩm nang độ tuổi</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold text-slate-900 text-sm mb-3">Hỗ trợ & Pháp lý</div>
+          <ul class="space-y-2 text-xs text-slate-500">
+            <li>Email: hotro@purederma.vn</li>
+            <li>Tổng đài y khoa: 1900 6868 (08:00 – 21:00)</li>
+            <li>Chính sách bảo mật hồ sơ y tế</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-[11px] text-slate-500 leading-relaxed mb-6">
+        <strong>Tuyên bố miễn trừ trách nhiệm y khoa:</strong> Kết quả phân tích làn da từ Trợ lý AI PureDerma chỉ mang tính chất tham khảo, hỗ trợ theo dõi tình trạng da và không thay thế cho chẩn đoán, tư vấn hoặc chỉ định điều trị trực tiếp từ bác sĩ chuyên khoa tại cơ sở y tế.
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-400 gap-2">
+        <span>© 2026 PureDerma AI (PDA). Bảo lưu mọi quyền.</span>
+        <span>Chăm sóc làn da chuẩn y khoa</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

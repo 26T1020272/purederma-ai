@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PureDerma AI — Đăng nhập / Đăng ký</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#1B4332',
+            forestHover: '#143326',
+            sage: '#D8F3DC',
+            sageLight: '#F0F9F2',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-white text-slate-800 font-sans antialiased">
+
+  <div class="min-h-screen grid lg:grid-cols-2">
+    <!-- LEFT PANEL (Sage Green) -->
+    <div class="bg-sage p-8 sm:p-12 lg:p-16 flex flex-col justify-between gap-10">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <img src="assets/logo.png" alt="PDA Logo" class="w-9 h-9 rounded-lg object-contain bg-white/80 p-1" onerror="this.style.display='none'" />
+          <div class="leading-tight">
+            <div class="font-bold text-forest text-base tracking-tight">PureDerma AI</div>
+            <div class="text-[10px] font-medium text-forest/75 uppercase tracking-wider">PDA · Chăm sóc da y khoa</div>
+          </div>
+        </a>
+        <span class="bg-white/90 text-forest text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
+          ✓ Chuẩn y khoa
+        </span>
+      </div>
+
+      <!-- Center Image -->
+      <div class="my-auto space-y-8">
+        <div class="rounded-3xl overflow-hidden shadow-lg border border-white/60 max-w-md mx-auto">
+          <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80" alt="Serum thảo mộc PureDerma AI" class="w-full h-64 sm:h-72 object-cover" />
+        </div>
+
+        <div class="space-y-3 max-w-md mx-auto">
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-forest leading-tight">
+            Hiểu làn da bạn cùng Trợ lý AI & Bác sĩ Da liễu
+          </h1>
+          <p class="text-forest/80 text-sm leading-relaxed">
+            Lưu giữ hồ sơ quét da, theo dõi tiến trình phục hồi và kết nối trực tuyến với bác sĩ chuyên khoa theo từng độ tuổi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Badges -->
+      <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 max-w-md mx-auto w-full">
+        <span class="bg-white/90 text-forest text-xs font-medium px-3.5 py-1.5 rounded-full shadow-sm">
+          ✦ Phân tích da AI
+        </span>
+        <span class="bg-white/90 text-forest text-xs font-medium px-3.5 py-1.5 rounded-full shadow-sm">
+          🩺 Bác sĩ da liễu 1:1
+        </span>
+        <span class="bg-white/90 text-forest text-xs font-medium px-3.5 py-1.5 rounded-full shadow-sm">
+          🔒 Bảo mật hồ sơ
+        </span>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL (Form) -->
+    <div class="bg-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between gap-10">
+      <!-- Top Back Link -->
+      <div class="flex items-center justify-between text-xs font-medium">
+        <a href="index.html" class="text-slate-600 hover:text-forest transition flex items-center gap-1.5">
+          ← Quay lại Trang chủ
+        </a>
+        <span class="text-slate-400">Hỗ trợ: <strong class="text-slate-600">1900 6868</strong></span>
+      </div>
+
+      <!-- Auth Form Container -->
+      <div class="w-full max-w-md mx-auto space-y-6">
+        <!-- Tabs: Đăng nhập / Đăng ký -->
+        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-full">
+          <button type="button" id="tab-login" class="py-2.5 text-xs sm:text-sm font-semibold rounded-full transition text-slate-600 hover:text-forest">
+            Đăng nhập
+          </button>
+          <button type="button" id="tab-register" class="py-2.5 text-xs sm:text-sm font-semibold rounded-full transition bg-forest text-white shadow-sm">
+            Đăng ký
+          </button>
+        </div>
+
+        <!-- Heading -->
+        <div class="space-y-1.5">
+          <h2 id="form-title" class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Tạo tài khoản PureDerma AI</h2>
+          <p id="form-subtitle" class="text-slate-500 text-xs sm:text-sm">
+            Chọn nhóm tuổi để trợ lý AI và bác sĩ gợi ý phác đồ chăm sóc da phù hợp nhất.
+          </p>
+        </div>
+
+        <!-- Form -->
+        <form id="auth-form" class="space-y-4">
+          <div class="space-y-1.5">
+            <label for="email" class="text-xs font-semibold text-slate-700">Email</label>
+            <input id="email" type="email" required placeholder="linh.nguyen@purederma.vn" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-forest focus:ring-2 focus:ring-sage transition" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="password" class="text-xs font-semibold text-slate-700">Mật khẩu</label>
+            <input id="password" type="password" required minlength="8" placeholder="Tối thiểu 8 ký tự" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-forest focus:ring-2 focus:ring-sage transition" />
+          </div>
+
+          <!-- Age Group (Only shown on Register) -->
+          <div id="age-group-section" class="space-y-2 pt-1">
+            <label class="text-xs font-semibold text-slate-700">Nhóm tuổi</label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="age" value="teen" class="peer hidden" />
+                <div class="border border-slate-200 rounded-xl p-2.5 text-center transition peer-checked:bg-sage/60 peer-checked:border-forest peer-checked:text-forest">
+                  <div class="text-xs font-bold">Dậy thì</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">12–18 tuổi</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="age" value="adult" checked class="peer hidden" />
+                <div class="border border-slate-200 rounded-xl p-2.5 text-center transition peer-checked:bg-sage/60 peer-checked:border-forest peer-checked:text-forest">
+                  <div class="text-xs font-bold">Trưởng thành</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">19–39 tuổi</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="age" value="mature" class="peer hidden" />
+                <div class="border border-slate-200 rounded-xl p-2.5 text-center transition peer-checked:bg-sage/60 peer-checked:border-forest peer-checked:text-forest">
+                  <div class="text-xs font-bold">Trung niên</div>
+                  <div class="text-[10px] text-slate-500 mt-0.5">40+ tuổi</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" id="submit-btn" class="w-full bg-forest hover:bg-forestHover text-white font-semibold py-3.5 rounded-full text-sm transition shadow-sm mt-2">
+            Đăng ký ngay →
+          </button>
+        </form>
+      </div>
+
+      <!-- Bottom Security Note -->
+      <div class="border-t border-slate-100 pt-5 max-w-md mx-auto w-full flex items-start gap-2.5 text-[11px] text-slate-500 leading-relaxed">
+        <span class="text-forest mt-0.5">🛡️</span>
+        <p>
+          PureDerma AI (PDA) cam kết bảo mật hình ảnh khuôn mặt và hồ sơ da liễu cá nhân. Thông tin chỉ phục vụ mục đích tư vấn chăm sóc da.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab Switch & Mock Submit Script -->
+  <script>
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const formTitle = document.getElementById('form-title');
+    const formSubtitle = document.getElementById('form-subtitle');
+    const ageGroupSection = document.getElementById('age-group-section');
+    const submitBtn = document.getElementById('submit-btn');
+    const authForm = document.getElementById('auth-form');
+
+    let isRegister = true;
+
+    tabLogin.addEventListener('click', () => {
+      isRegister = false;
+      tabLogin.classList.add('bg-forest', 'text-white', 'shadow-sm');
+      tabLogin.classList.remove('text-slate-600');
+      tabRegister.classList.remove('bg-forest', 'text-white', 'shadow-sm');
+      tabRegister.classList.add('text-slate-600');
+      formTitle.textContent = 'Chào mừng bạn trở lại';
+      formSubtitle.textContent = 'Đăng nhập để xem lại lịch sử quét da AI và phác đồ từ bác sĩ.';
+      ageGroupSection.classList.add('hidden');
+      submitBtn.textContent = 'Đăng nhập ngay →';
+    });
+
+    tabRegister.addEventListener('click', () => {
+      isRegister = true;
+      tabRegister.classList.add('bg-forest', 'text-white', 'shadow-sm');
+      tabRegister.classList.remove('text-slate-600');
+      tabLogin.classList.remove('bg-forest', 'text-white', 'shadow-sm');
+      tabLogin.classList.add('text-slate-600');
+      formTitle.textContent = 'Tạo tài khoản PureDerma AI';
+      formSubtitle.textContent = 'Chọn nhóm tuổi để trợ lý AI và bác sĩ gợi ý phác đồ chăm sóc da phù hợp nhất.';
+      ageGroupSection.classList.remove('hidden');
+      submitBtn.textContent = 'Đăng ký ngay →';
+    });
+
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert(isRegister ? 'Đăng ký tài khoản PureDerma AI thành công!' : 'Đăng nhập thành công!');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

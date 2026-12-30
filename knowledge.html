@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PureDerma AI — Cẩm nang chăm sóc da theo độ tuổi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#1B4332',
+            forestHover: '#143326',
+            sage: '#D8F3DC',
+            sageLight: '#F0F9F2',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/logo.png" alt="PDA Logo" class="w-9 h-9 rounded-lg object-contain bg-sage/50 p-1" onerror="this.style.display='none'" />
+        <div class="leading-tight">
+          <div class="font-bold text-forest text-base tracking-tight">PureDerma AI</div>
+          <div class="text-[10px] font-medium text-slate-500 uppercase tracking-wider">PDA · Chăm sóc da y khoa</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="index.html" class="text-slate-600 hover:text-forest transition">Trang chủ</a>
+        <a href="ai-assistant.html" class="text-slate-600 hover:text-forest transition">Quét da AI</a>
+        <a href="doctors.html" class="text-slate-600 hover:text-forest transition">Bác sĩ</a>
+        <a href="knowledge.html" class="text-forest font-semibold border-b-2 border-forest pb-0.5">Cẩm nang</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden lg:flex items-center bg-slate-50 border border-slate-200 rounded-full px-3.5 py-1.5 w-56">
+          <input type="text" placeholder="Tìm vấn đề da, bác sĩ..." class="bg-transparent text-xs outline-none w-full placeholder:text-slate-400" />
+          <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </div>
+        <a href="auth.html" class="bg-forest hover:bg-forestHover text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition whitespace-nowrap">
+          Đăng nhập / Đăng ký
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <!-- Hero Banner -->
+    <div class="bg-gradient-to-r from-sageLight to-white border border-sage rounded-3xl p-6 sm:p-10 text-center max-w-4xl mx-auto space-y-4">
+      <span class="inline-flex items-center gap-1.5 bg-sage text-forest text-xs font-semibold px-3.5 py-1 rounded-full">
+        Kiến thức chuẩn y khoa · Bác sĩ Da liễu kiểm duyệt
+      </span>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Cẩm nang chăm sóc da theo độ tuổi</h1>
+      <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
+        Mỗi giai đoạn của làn da đều có nhu cầu riêng biệt. Khám phá routine tối giản, khoa học và an toàn được thiết kế cho từng nhóm tuổi.
+      </p>
+    </div>
+
+    <!-- Age Filter Tabs -->
+    <div class="flex flex-wrap justify-center gap-2.5">
+      <button type="button" class="age-tab active bg-forest text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition" data-age="all">Tất cả độ tuổi</button>
+      <button type="button" class="age-tab bg-slate-50 hover:bg-sage/60 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full transition" data-age="teen">Dậy thì (12–18 tuổi)</button>
+      <button type="button" class="age-tab bg-slate-50 hover:bg-sage/60 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full transition" data-age="adult">Trưởng thành (19–39 tuổi)</button>
+      <button type="button" class="age-tab bg-slate-50 hover:bg-sage/60 text-slate-700 border border-slate-200 text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full transition" data-age="mature">Trung niên (40+ tuổi)</button>
+    </div>
+
+    <!-- Articles Grid -->
+    <div class="grid md:grid-cols-3 gap-6" id="articles-grid">
+      <!-- Article 1 -->
+      <article class="article-card group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-age="teen">
+        <div class="h-48 overflow-hidden bg-sageLight">
+          <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=80" alt="Skincare tuổi dậy thì" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="bg-sage text-forest font-semibold px-2.5 py-1 rounded-full">12–18 tuổi</span>
+              <span class="text-slate-400">5 phút đọc</span>
+            </div>
+            <h2 class="font-bold text-slate-900 text-lg leading-snug group-hover:text-forest transition">
+              Routine 3 bước tối giản cho da dầu mụn tuổi dậy thì
+            </h2>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Làm sạch dịu nhẹ, dưỡng ẩm không gây bít tắc và chống nắng hằng ngày — tránh lạm dụng treatment sớm khiến hàng rào da tổn thương.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-medium">BS. CKI Lê Hoàng Nam</span>
+            <a href="ai-assistant.html" class="text-forest font-semibold hover:underline">Đọc tiếp →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 2 -->
+      <article class="article-card group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-age="adult">
+        <div class="h-48 overflow-hidden bg-sageLight">
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=700&q=80" alt="Phục hồi da trưởng thành" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="bg-sage text-forest font-semibold px-2.5 py-1 rounded-full">19–39 tuổi</span>
+              <span class="text-slate-400">6 phút đọc</span>
+            </div>
+            <h2 class="font-bold text-slate-900 text-lg leading-snug group-hover:text-forest transition">
+              Cách phục hồi da mụn ẩn & thiếu ẩm do thức khuya
+            </h2>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Phân biệt mụn ẩn nội tiết và bít tắc lỗ chân lông, hướng dẫn kết hợp B5/HA cùng BHA 2% tần suất an toàn cho người đi làm.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-medium">BS. CKII Nguyễn Minh Anh</span>
+            <a href="ai-assistant.html" class="text-forest font-semibold hover:underline">Đọc tiếp →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 3 -->
+      <article class="article-card group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-age="mature">
+        <div class="h-48 overflow-hidden bg-sageLight">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80" alt="Chống lão hóa 40+" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="bg-sage text-forest font-semibold px-2.5 py-1 rounded-full">40+ tuổi</span>
+              <span class="text-slate-400">7 phút đọc</span>
+            </div>
+            <h2 class="font-bold text-slate-900 text-lg leading-snug group-hover:text-forest transition">
+              Bí quyết làm mờ nám & giữ ẩm sâu cho làn da tuổi 40+
+            </h2>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Ứng dụng Retinoids nồng độ thấp, Peptide và chống nắng phổ rộng giúp làm đầy nếp nhăn li ti mà vẫn dịu nhẹ với làn da mỏng yếu.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-medium">ThS. BS Trần Thảo Vy</span>
+            <a href="ai-assistant.html" class="text-forest font-semibold hover:underline">Đọc tiếp →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 4 -->
+      <article class="article-card group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-age="adult">
+        <div class="h-48 overflow-hidden bg-sageLight">
+          <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=700&q=80" alt="Chọn kem chống nắng" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="bg-sage text-forest font-semibold px-2.5 py-1 rounded-full">19–39 tuổi</span>
+              <span class="text-slate-400">4 phút đọc</span>
+            </div>
+            <h2 class="font-bold text-slate-900 text-lg leading-snug group-hover:text-forest transition">
+              Chọn kem chống nắng chuẩn cho khí hậu nóng ẩm Việt Nam
+            </h2>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              So sánh màng lọc hóa học, vật lý và lai; cách thoa lại kem chống nắng giữa ngày mà không gây nặng mặt hay nổi mụn.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-medium">BS. CKII Phạm Quốc Bảo</span>
+            <a href="ai-assistant.html" class="text-forest font-semibold hover:underline">Đọc tiếp →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 5 -->
+      <article class="article-card group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-age="teen">
+        <div class="h-48 overflow-hidden bg-sageLight">
+          <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80" alt="Sai lầm trị mụn" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="bg-sage text-forest font-semibold px-2.5 py-1 rounded-full">12–18 tuổi</span>
+              <span class="text-slate-400">5 phút đọc</span>
+            </div>
+            <h2 class="font-bold text-slate-900 text-lg leading-snug group-hover:text-forest transition">
+              5 sai lầm khiến mụn viêm dai dẳng mãi không khỏi
+            </h2>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Từ thói quen tự nặn mụn tại nhà, rửa mặt quá 3 lần/ngày đến việc dùng kem trộn không rõ nguồn gốc.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-medium">BS. CKI Lê Hoàng Nam</span>
+            <a href="ai-assistant.html" class="text-forest font-semibold hover:underline">Đọc tiếp →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 6 -->
+      <article class="article-card group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col" data-age="mature">
+        <div class="h-48 overflow-hidden bg-sageLight">
+          <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=700&q=80" alt="Dinh dưỡng cho da" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="bg-sage text-forest font-semibold px-2.5 py-1 rounded-full">40+ tuổi</span>
+              <span class="text-slate-400">6 phút đọc</span>
+            </div>
+            <h2 class="font-bold text-slate-900 text-lg leading-snug group-hover:text-forest transition">
+              Chế độ dinh dưỡng giàu chất chống oxy hóa cho làn da sáng khỏe
+            </h2>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Tổng hợp các nhóm thực phẩm giàu Vitamin C, Omega-3 và kẽm giúp hỗ trợ sản sinh collagen tự nhiên từ bên trong.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-medium">ThS. BS Trần Thảo Vy</span>
+            <a href="ai-assistant.html" class="text-forest font-semibold hover:underline">Đọc tiếp →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="bg-sage rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Chưa chắc chắn routine nào phù hợp với mình?</h2>
+        <p class="text-slate-700 text-sm mt-2">Hãy để Trợ lý AI quét da sơ bộ và gợi ý lộ trình riêng theo độ tuổi của bạn.</p>
+      </div>
+      <a href="ai-assistant.html" class="bg-forest hover:bg-forestHover text-white font-semibold px-6 py-3 rounded-full text-sm transition whitespace-nowrap">
+        Quét da AI ngay →
+      </a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-100 mt-12 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 pb-8">
+        <div>
+          <div class="font-bold text-forest text-base">PureDerma AI (PDA)</div>
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed max-w-xs">
+            Nền tảng tư vấn chăm sóc da trực tuyến kết hợp Trợ lý AI và Bác sĩ Da liễu chuyên khoa dành cho phụ nữ Việt Nam.
+          </p>
+        </div>
+        <div>
+          <div class="font-semibold text-slate-900 text-sm mb-3">Khám phá</div>
+          <ul class="space-y-2 text-xs text-slate-500">
+            <li><a href="index.html" class="hover:text-forest">Trang chủ</a></li>
+            <li><a href="ai-assistant.html" class="hover:text-forest">Quét da AI</a></li>
+            <li><a href="doctors.html" class="hover:text-forest">Đội ngũ bác sĩ</a></li>
+            <li><a href="knowledge.html" class="hover:text-forest">Cẩm nang độ tuổi</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold text-slate-900 text-sm mb-3">Hỗ trợ & Pháp lý</div>
+          <ul class="space-y-2 text-xs text-slate-500">
+            <li>Email: hotro@purederma.vn</li>
+            <li>Tổng đài y khoa: 1900 6868 (08:00 – 21:00)</li>
+            <li>Chính sách bảo mật hồ sơ y tế</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 text-[11px] text-slate-500 leading-relaxed mb-6">
+        <strong>Tuyên bố miễn trừ trách nhiệm y khoa:</strong> Kết quả phân tích làn da từ Trợ lý AI PureDerma chỉ mang tính chất tham khảo, hỗ trợ theo dõi tình trạng da và không thay thế cho chẩn đoán, tư vấn hoặc chỉ định điều trị trực tiếp từ bác sĩ chuyên khoa tại cơ sở y tế.
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-400 gap-2">
+        <span>© 2026 PureDerma AI (PDA). Bảo lưu mọi quyền.</span>
+        <span>Chăm sóc làn da chuẩn y khoa</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Age Filter Script -->
+  <script>
+    const tabs = document.querySelectorAll('.age-tab');
+    const articles = document.querySelectorAll('.article-card');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.classList.remove('bg-forest', 'text-white');
+          t.classList.add('bg-slate-50', 'text-slate-700', 'border', 'border-slate-200');
+        });
+        tab.classList.add('bg-forest', 'text-white');
+        tab.classList.remove('bg-slate-50', 'text-slate-700', 'border', 'border-slate-200');
+
+        const age = tab.dataset.age;
+        articles.forEach(article => {
+          if (age === 'all' || article.dataset.age === age) {
+            article.classList.remove('hidden');
+          } else {
+            article.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

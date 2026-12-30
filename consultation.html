@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PureDerma AI — Phòng tư vấn 1:1 cùng Bác sĩ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#1B4332',
+            forestHover: '#143326',
+            sage: '#D8F3DC',
+            sageLight: '#F0F9F2',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50/50 text-slate-800 font-sans antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/logo.png" alt="PDA Logo" class="w-9 h-9 rounded-lg object-contain bg-sage/50 p-1" onerror="this.style.display='none'" />
+        <div class="leading-tight">
+          <div class="font-bold text-forest text-base tracking-tight">PureDerma AI</div>
+          <div class="text-[10px] font-medium text-slate-500 uppercase tracking-wider">PDA · Chăm sóc da y khoa</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="index.html" class="text-slate-600 hover:text-forest transition">Trang chủ</a>
+        <a href="ai-assistant.html" class="text-slate-600 hover:text-forest transition">Quét da AI</a>
+        <a href="doctors.html" class="text-slate-600 hover:text-forest transition">Bác sĩ</a>
+        <a href="knowledge.html" class="text-slate-600 hover:text-forest transition">Cẩm nang</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 bg-sage text-forest text-xs font-semibold px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-forest animate-pulse"></span>
+          Đang trong phiên tư vấn
+        </span>
+        <a href="doctors.html" class="text-xs font-semibold text-slate-600 hover:text-forest border border-slate-200 px-3.5 py-2 rounded-full transition">
+          Thoát phòng
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Top Info Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-slate-200 rounded-2xl px-5 py-4 shadow-sm">
+      <div class="flex items-center gap-3.5">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&q=80" alt="BS. CKII Nguyễn Minh Anh" class="w-12 h-12 rounded-xl object-cover object-top bg-sageLight" />
+        <div>
+          <div class="font-bold text-slate-900 text-sm sm:text-base">BS. CKII Nguyễn Minh Anh</div>
+          <div class="text-xs text-forest font-medium">Chuyên khoa Da liễu · Mã phiên: #PDA-2026-089</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-xs font-medium text-slate-500">Thời gian: <strong class="text-slate-900">08:42</strong></span>
+        <button type="button" onclick="alert('Đã lưu hồ sơ & phác đồ điều trị vào tài khoản của bạn!')" class="bg-forest hover:bg-forestHover text-white text-xs font-semibold px-4 py-2 rounded-full transition">
+          Lưu phác đồ
+        </button>
+      </div>
+    </div>
+
+    <!-- 2 Columns: Video + Chat & AI Profile -->
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column: Video Call & Routine -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Video Call Box -->
+        <div class="relative bg-slate-900 rounded-3xl overflow-hidden aspect-video shadow-md">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1000&q=80" alt="Video call bác sĩ" class="w-full h-full object-cover object-top opacity-95" />
+          
+          <!-- Doctor Name Tag -->
+          <div class="absolute top-4 left-4 bg-slate-900/60 backdrop-blur text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            BS. CKII Nguyễn Minh Anh
+          </div>
+
+          <!-- User Self-view PiP -->
+          <div class="absolute top-4 right-4 w-28 sm:w-36 aspect-[4/3] rounded-2xl overflow-hidden border-2 border-white/80 shadow-lg bg-slate-800">
+            <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=400&q=80" alt="Camera của bạn" class="w-full h-full object-cover object-top" />
+            <div class="absolute bottom-1 left-2 text-[10px] text-white font-medium drop-shadow">Bạn</div>
+          </div>
+
+          <!-- Controls -->
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-slate-900/60 backdrop-blur px-4 py-2 rounded-full">
+            <button type="button" title="Bật/tắt Mic" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+              🎤
+            </button>
+            <button type="button" title="Bật/tắt Camera" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+              📷
+            </button>
+            <button type="button" title="Chia sẻ màn hình" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+              🖥️
+            </button>
+            <a href="doctors.html" title="Kết thúc cuộc gọi" class="w-10 h-10 rounded-full bg-rose-500 hover:bg-rose-600 text-white flex items-center justify-center transition font-bold text-xs">
+              ✕
+            </a>
+          </div>
+        </div>
+
+        <!-- Doctor's Prescribed Routine -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-forest text-base sm:text-lg">Phác đồ chăm sóc da (Bác sĩ đề xuất)</h2>
+            <span class="bg-sage text-forest text-[11px] font-semibold px-3 py-1 rounded-full">Cập nhật trực tiếp</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-sageLight/70 border border-sage rounded-2xl p-4 space-y-2">
+              <div class="text-xs font-bold text-forest uppercase tracking-wider">☀️ Routine buổi sáng</div>
+              <ul class="text-xs text-slate-700 space-y-1.5 list-disc list-inside">
+                <li>Sữa rửa mặt dịu nhẹ (pH 5.5)</li>
+                <li>Serum phục hồi B5 / HA (lúc da ẩm)</li>
+                <li>Kem chống nắng phổ rộng SPF 50+</li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+              <div class="text-xs font-bold text-slate-800 uppercase tracking-wider">🌙 Routine buổi tối</div>
+              <ul class="text-xs text-slate-700 space-y-1.5 list-disc list-inside">
+                <li>Tẩy trang dịu nhẹ + Sữa rửa mặt</li>
+                <li>Chấm mụn ẩn nhẹ vùng cằm (BHA 2% 2 lần/tuần)</li>
+                <li>Kem dưỡng khóa ẩm không gây bít tắc</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: AI Summary & Chat -->
+      <div class="lg:col-span-5 space-y-6">
+        <!-- Attached AI Profile -->
+        <div class="bg-sageLight/80 border border-sage rounded-3xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-forest text-sm">Hồ sơ AI đã gửi kèm</h3>
+            <a href="ai-assistant.html" class="text-[11px] font-semibold text-forest underline">Xem chi tiết</a>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-white rounded-xl p-2.5 border border-sage">
+              <div class="text-[10px] text-slate-500">Độ ẩm</div>
+              <div class="font-bold text-forest text-sm">64%</div>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 border border-sage">
+              <div class="text-[10px] text-slate-500">Dầu nhờn</div>
+              <div class="font-bold text-forest text-sm">Vừa</div>
+            </div>
+            <div class="bg-white rounded-xl p-2.5 border border-sage">
+              <div class="text-[10px] text-slate-500">Mụn ẩn</div>
+              <div class="font-bold text-forest text-sm">Nhẹ (3)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Box -->
+        <div class="bg-white border border-slate-200 rounded-3xl flex flex-col h-[420px] shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+            <div class="font-bold text-slate-900 text-sm">Trao đổi trực tiếp</div>
+            <span class="text-[11px] text-slate-500">Tin nhắn được mã hóa</span>
+          </div>
+
+          <div class="flex-1 overflow-y-auto p-4 space-y-3 text-xs" id="chat-messages">
+            <div class="flex flex-col items-start gap-1">
+              <div class="bg-sageLight border border-sage text-slate-800 rounded-2xl rounded-tl-sm px-3.5 py-2.5 max-w-[85%] leading-relaxed">
+                Chào bạn! Bác sĩ đã xem qua kết quả quét AI (độ ẩm 64%, hơi đổ dầu vùng chữ T và vài nốt mụn ẩn vùng cằm). Hiện bạn có cảm thấy da bị châm chích khi dùng sản phẩm nào không?
+              </div>
+              <span class="text-[10px] text-slate-400 px-1">BS. Minh Anh · 14:32</span>
+            </div>
+
+            <div class="flex flex-col items-end gap-1">
+              <div class="bg-forest text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 max-w-[85%] leading-relaxed">
+                Dạ không ạ, nhưng dạo này em hay thức khuya nên vùng cằm nổi mụn ẩn nhiều hơn.
+              </div>
+              <span class="text-[10px] text-slate-400 px-1">Bạn · 14:33</span>
+            </div>
+
+            <div class="flex flex-col items-start gap-1">
+              <div class="bg-sageLight border border-sage text-slate-800 rounded-2xl rounded-tl-sm px-3.5 py-2.5 max-w-[85%] leading-relaxed">
+                Đúng rồi, thức khuya dễ làm tăng tiết dầu vùng cằm. Bác sĩ đã cập nhật phác đồ sáng – tối bên trái, bạn lưu lại và duy trì uống đủ 2L nước nhé!
+              </div>
+              <span class="text-[10px] text-slate-400 px-1">BS. Minh Anh · 14:34</span>
+            </div>
+          </div>
+
+          <!-- Input -->
+          <form id="chat-form" class="p-3 border-t border-slate-100 flex items-center gap-2 bg-white">
+            <input id="chat-input" type="text" placeholder="Nhập câu hỏi cho bác sĩ..." class="flex-1 bg-slate-50 border border-slate-200 rounded-full px-4 py-2 text-xs outline-none focus:border-forest" />
+            <button type="submit" class="bg-forest hover:bg-forestHover text-white text-xs font-semibold px-4 py-2 rounded-full transition">
+              Gửi
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Chat Mock Script -->
+  <script>
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatMessages = document.getElementById('chat-messages');
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      const msgEl = document.createElement('div');
+      msgEl.className = 'flex flex-col items-end gap-1';
+      msgEl.innerHTML = `
+        <div class="bg-forest text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 max-w-[85%] leading-relaxed">${text}</div>
+        <span class="text-[10px] text-slate-400 px-1">Bạn · Vừa xong</span>
+      `;
+      chatMessages.appendChild(msgEl);
+      chatInput.value = '';
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
+  </script>
+</body>
+</html>
